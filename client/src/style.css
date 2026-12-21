@@ -15,7 +15,7 @@
 }
 
 .home-sidebar {
-  background-color: #EEF2FF;
+  background-color: #dfe6fc;
   color: #1E293B;
   flex: 1;
   min-width: 0;
@@ -57,7 +57,7 @@
   padding: 10px;
   border-radius: 16px;
   border: none;
-  background-color: #dfe2eb;
+  background-color: #f4f6fc;
 }
 
 .chat-list{
@@ -70,7 +70,7 @@
 
 .chat-list-item{
   height: 60px;
-  width: 400px;
+  width: 450px;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -78,6 +78,8 @@
   text-decoration: none;
   color: #1E293B;
   font-size: 18px;
+  border: none;
+  background-color: #dfe6fc;
 }
 
 .chat-list-item:hover{
@@ -103,4 +105,92 @@
   border-radius: 50%;
   object-fit: cover;
 
+}
+
+.login-container {
+  height: 100vh;
+  background-image: url("./assests/login-photo/Minimalist Layered Wave Hills.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  align-content: center;
+  text-align: center;
+}
+
+.login-header{
+  font-size: larger;
+  color: #1E293B;
+}
+
+.login-form{
+  background-color: #4F46E5;
+  height: 280px;
+  width: 400px;
+  margin-top: 35px;
+  margin-left: 560px;
+  margin-bottom: 40px;
+  border: 1px solid #4F46E5;
+  border-radius: 15px;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.login-form h2{
+  margin-top: 25px;
+  color:#f4f6fc;
+}
+
+.login-form form{
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    align-items: center;
+}
+
+.login-form input{
+  width: 300px;
+  padding: 7px;
+  border: 1px solid #14B8A6;
+  border-radius: 10px;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.login-btn{
+  width: 300px;
+  padding: 7px;
+  border-radius: 10px;
+  background-color: #14B8A6;
+  border: 1px solid #14B8A6;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  color: #f4f6fc;
+  font-size: medium;
+  font-weight: bold;
+}
+
+.login-btn:hover{
+  background-color: #08564d;
+  border: 1px solid #08564d;
+  transition: background-color 0.3s ease;
+}
+  
+.account-creation{
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 28px;
+  color: #f4f6fc;
+}
+
+.account-creation a{
+  color: #f4f6fc;
+}
+
+.signup-container {
+  height: 100vh;
+  background-image: url("./assests/login-photo/Minimalist Layered Wave Hills.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  align-content: center;
+  text-align: center;
 }

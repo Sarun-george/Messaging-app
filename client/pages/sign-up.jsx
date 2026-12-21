@@ -18,7 +18,7 @@ function Signup() {
             Sign up
           </button>
         </form>
-        <div className="login">
+        <div className="login-link">
           <p>Already have an account ?</p> <Link to="/">login</Link>
         </div>
       </div>

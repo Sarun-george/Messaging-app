@@ -1,8 +1,9 @@
 import { useState } from "react";
-
+import ChatSession from "../components/chat-session";
 
 function Home() {
-  const [newChat, setNewChat] = useState(
+
+    const [selectedName, setSelectedName] = useState(
     <div className="message-content">
       <h1>Download Messaging App for Windows</h1>
       <p>
@@ -13,12 +14,7 @@ function Home() {
   );
 
   function NewChatClick(name) {
-    setNewChat(
-      <div className="new-chat-content">
-        <h1>{name}</h1>
-        <p>Start a new conversation with your contacts.</p>
-      </div>,
-    );
+    setSelectedName(name);
   }
 
   return (
@@ -87,14 +83,8 @@ function Home() {
           </button>
         </div>
       </div>
-      <div className="home-message-section">
-        {/* <div className="message-header">
-          
-        </div> */}
-        {/* <div className="message-body">
-          
-        </div> */}
-        {newChat}
+      <div className="home-message-section"> 
+        <ChatSession name={selectedName}/>
       </div>
     </div>
   );

@@ -2,16 +2,7 @@ import { useState } from "react";
 import ChatSession from "../components/chat-session";
 
 function Home() {
-
-    const [selectedName, setSelectedName] = useState(
-    <div className="message-content">
-      <h1>Download Messaging App for Windows</h1>
-      <p>
-        Get the latest version of the Messaging App for Windows and stay
-        connected with your friends and family.
-      </p>
-    </div>,
-  );
+  const [selectedName, setSelectedName] = useState(null);
 
   function NewChatClick(name) {
     setSelectedName(name);
@@ -33,7 +24,10 @@ function Home() {
           />
         </div>
         <div className="chat-list">
-          <button className="chat-list-item" onClick={() => NewChatClick("Alan")}>
+          <button
+            className="chat-list-item"
+            onClick={() => NewChatClick("Alan")}
+          >
             <img
               className="chat-avatar"
               src="../src/assests/profile-avatar/18982.jpg"
@@ -41,7 +35,10 @@ function Home() {
             />
             <span>Alan</span>
           </button>
-          <button className="chat-list-item" onClick={() => NewChatClick("George")}>
+          <button
+            className="chat-list-item"
+            onClick={() => NewChatClick("George")}
+          >
             <img
               className="chat-avatar"
               src="../src/assests/profile-avatar/20737.jpg"
@@ -49,7 +46,10 @@ function Home() {
             />
             <span>George</span>
           </button>
-          <button className="chat-list-item" onClick={() => NewChatClick("John")}>
+          <button
+            className="chat-list-item"
+            onClick={() => NewChatClick("John")}
+          >
             <img
               className="chat-avatar"
               src="../src/assests/profile-avatar/24300.jpg"
@@ -57,7 +57,10 @@ function Home() {
             />
             <span>John</span>
           </button>
-          <button className="chat-list-item" onClick={() => NewChatClick("Jeismar")}>
+          <button
+            className="chat-list-item"
+            onClick={() => NewChatClick("Jeismar")}
+          >
             <img
               className="chat-avatar"
               src="../src/assests/profile-avatar/98205.gif"
@@ -65,7 +68,10 @@ function Home() {
             />
             <span>Jeismar</span>
           </button>
-          <button className="chat-list-item" onClick={() => NewChatClick("Gary")}>
+          <button
+            className="chat-list-item"
+            onClick={() => NewChatClick("Gary")}
+          >
             <img
               className="chat-avatar"
               src="../src/assests/profile-avatar/42266.jpg"
@@ -73,7 +79,10 @@ function Home() {
             />
             <span>Gary</span>
           </button>
-          <button className="chat-list-item" onClick={() => NewChatClick("Geovane")}>
+          <button
+            className="chat-list-item"
+            onClick={() => NewChatClick("Geovane")}
+          >
             <img
               className="chat-avatar"
               src="../src/assests/profile-avatar/910.jpg"
@@ -83,8 +92,18 @@ function Home() {
           </button>
         </div>
       </div>
-      <div className="home-message-section"> 
-        <ChatSession name={selectedName}/>
+      <div className="home-message-section">
+        {selectedName === null ? (
+          <div className="message-content">
+            <h1>Download Messaging App for Windows</h1>
+            <p>
+              Get the latest version of the Messaging App for Windows and stay
+              connected with your friends and family.
+            </p>
+          </div>
+        ) : (
+          <ChatSession name={selectedName} />
+        )}
       </div>
     </div>
   );

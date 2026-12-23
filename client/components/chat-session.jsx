@@ -35,8 +35,11 @@ function ChatSession({ name }) {
             rows={1}
           />
         </div>
-        <div className="chat-send"></div>
-        <button>Send</button>
+        <div className="chat-send">
+          <button type="submit" aria-label="Send message">
+            ➤
+          </button>
+        </div>
       </div>
     </div>
   );

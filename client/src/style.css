@@ -264,7 +264,7 @@
 
 .message-header {
   display: flex;
-  background-color: #cdd1df;
+  background-color: #eef2ff;
   align-items: center;
   gap: 15px;
   height: 60px;
@@ -275,31 +275,63 @@
   height: 48px;
   border-radius: 50%;
   object-fit: cover;
+  margin-left: 25px
 }
 
 .message-body {
-  background-color: rgb(132, 132, 214);
+  background-color: #f8fafc;
   height: calc(100vh - 120px);
 }
 
 .chat-text {
   display: flex;
   flex-direction: row;
-  background-color: rgb(183, 159, 159);
+  background-color: #eef2ff;
   height: 60px;
   align-items: center;
-  padding-left: 20px;
-  gap: 20px;
+  justify-content: center;
+  gap: 35px;
 }
 
-.chat-file-upload select {
-  width: 60px;
-  height: 40px;
-  text-align: center;
+.chat-file-upload button {
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  background-color: #4f46e5;
+  color: #f8fafc;
+  cursor: pointer;
+}
+
+.chat-file-upload button:hover {
+  background-color: #4338ca;
 }
 
 .chat-type textarea {
   width: 800px;
   padding: 10px;
+  border: 1px solid #c7d2fe;
   border-radius: 20px;
+  background-color: #f1f5f9;
+  resize: none;
+}
+
+.chat-send button {
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  background-color: #4f46e5;
+  color: #f8fafc;
+  cursor: pointer;
+}
+
+.chat-send button:hover {
+  background-color: #4338ca;
 }

@@ -23,6 +23,8 @@ function ChatSession({ name }) {
           {menuOpen && (
             <div className="chat-dropdown-menu">
               <button type="button">Photo</button>
+              <button type="button">Location</button>
+              <button type="button">Contact</button>              
               <button type="button">Document</button>
             </div>
           )}

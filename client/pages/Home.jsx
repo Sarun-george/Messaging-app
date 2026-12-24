@@ -1,5 +1,6 @@
 import { useState } from "react";
 import ChatSession from "../components/chat-session";
+import ChatList from "../components/chat-list";
 import { useNavigate } from "react-router-dom";
 
 function Home() {
@@ -48,72 +49,7 @@ function Home() {
           />
         </div>
         <div className="chat-list">
-          <button
-            className="chat-list-item"
-            onClick={() => NewChatClick("Alan")}
-          >
-            <img
-              className="chat-avatar"
-              src="../src/assests/profile-avatar/18982.jpg"
-              alt=""
-            />
-            <span>Alan</span>
-          </button>
-          <button
-            className="chat-list-item"
-            onClick={() => NewChatClick("George")}
-          >
-            <img
-              className="chat-avatar"
-              src="../src/assests/profile-avatar/20737.jpg"
-              alt=""
-            />
-            <span>George</span>
-          </button>
-          <button
-            className="chat-list-item"
-            onClick={() => NewChatClick("John")}
-          >
-            <img
-              className="chat-avatar"
-              src="../src/assests/profile-avatar/24300.jpg"
-              alt=""
-            />
-            <span>John</span>
-          </button>
-          <button
-            className="chat-list-item"
-            onClick={() => NewChatClick("Jeismar")}
-          >
-            <img
-              className="chat-avatar"
-              src="../src/assests/profile-avatar/98205.gif"
-              alt=""
-            />
-            <span>Jeismar</span>
-          </button>
-          <button
-            className="chat-list-item"
-            onClick={() => NewChatClick("Gary")}
-          >
-            <img
-              className="chat-avatar"
-              src="../src/assests/profile-avatar/42266.jpg"
-              alt=""
-            />
-            <span>Gary</span>
-          </button>
-          <button
-            className="chat-list-item"
-            onClick={() => NewChatClick("Geovane")}
-          >
-            <img
-              className="chat-avatar"
-              src="../src/assests/profile-avatar/910.jpg"
-              alt=""
-            />
-            <span>Geovane</span>
-          </button>
+          <ChatList/>
         </div>
       </div>
       <div className="home-message-section">

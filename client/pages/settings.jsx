@@ -1,7 +1,7 @@
 function Settings() {
 
     function profileSettings(){
-
+        
     }
 
   return (

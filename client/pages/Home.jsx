@@ -12,8 +12,15 @@ function Home() {
     <div className="message-home">
       <div className="home-sidebar">
         <div className="home-sidebar-header">
-          <h2>Messaging App</h2>
-          <button className="new-chat-btn">+</button>
+          <div className="home-sidebar-logo">
+            <h2>Messaging App</h2>
+          </div>
+          <div className="home-sidebar-btns">
+            <button className="new-chat-btn">+</button>
+              <button className="settings-btn" type="button" aria-label="More options">
+                ⋮
+              </button>
+          </div>
         </div>
         <div className="chat-search-section">
           <input

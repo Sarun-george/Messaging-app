@@ -33,6 +33,13 @@
   margin-top: 15px;
   align-items: center;
   color: #1e293b;
+  gap: 20%;
+}
+
+.home-sidebar-btns {
+  display: flex;
+  align-items: center;
+  gap: 20px;
 }
 
 .new-chat-btn {
@@ -46,6 +53,17 @@
   background-color: #4f46e5;
   cursor: pointer;
   box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.5);
+}
+
+.settings-btn {
+  width: 20px;
+  height: 40px;
+  border: none;
+  background-color: #dfe6fc;
+}
+
+.settings-btn:hover {
+  background-color: #ababab;
 }
 
 .chat-search-section {

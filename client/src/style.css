@@ -55,15 +55,48 @@
   box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.5);
 }
 
+.App-settings {
+  position: relative;
+}
+
 .settings-btn {
-  width: 20px;
+  width: 40px;
   height: 40px;
   border: none;
   background-color: #dfe6fc;
+  cursor: pointer;
 }
 
 .settings-btn:hover {
   background-color: #ababab;
+}
+
+.settings-dropdown-menu {
+  display: flex;
+  flex-direction: column;
+  min-width: 150px;
+  padding: 8px;
+  background: #eef2ff;
+  border: 1px solid #c7d2fe;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgb(30 41 59 / 20%);
+  position: absolute;
+  top: calc(100% + 8px);
+}
+
+.settings-dropdown-menu button {
+  width: 100%;
+  height: auto;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #1e293b;
+  text-align: left;
+}
+
+.settings-dropdown-menu button:hover{
+  background-color: #b2fef5;
 }
 
 .chat-search-section {
@@ -282,7 +315,7 @@
 
 .message-header {
   display: flex;
-  background-color: #eef2ff;
+  background-color: #ebeefc;
   align-items: center;
   gap: 15px;
   height: 60px;
@@ -304,7 +337,7 @@
 .chat-text {
   display: flex;
   flex-direction: row;
-  background-color: #eef2ff;
+  background-color: #ebeefc;
   height: 60px;
   align-items: center;
   justify-content: center;
@@ -355,6 +388,10 @@
   background: transparent;
   color: #1e293b;
   text-align: left;
+}
+
+.chat-dropdown-menu button:hover{
+  background-color: #b2fef5;
 }
 
 .chat-type textarea {

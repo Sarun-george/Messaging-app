@@ -1,12 +1,16 @@
 import { useState } from "react";
 import ChatSession from "../components/chat-session";
+import { useNavigate } from "react-router-dom";
 
 function Home() {
   const [selectedName, setSelectedName] = useState(null);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const navigate = useNavigate();
 
   function NewChatClick(name) {
     setSelectedName(name);
   }
+
 
   return (
     <div className="message-home">
@@ -17,9 +21,22 @@ function Home() {
           </div>
           <div className="home-sidebar-btns">
             <button className="new-chat-btn">+</button>
-              <button className="settings-btn" type="button" aria-label="More options">
-                ⋮
-              </button>
+            <div className="App-settings">
+                <button
+              className="settings-btn"
+              type="button"
+              aria-expanded={settingsOpen}
+              aria-label="More options"
+              onClick={() => setSettingsOpen((open) => !open)}
+            >
+              ⋮
+            </button>
+            {settingsOpen && (
+            <div className="settings-dropdown-menu">
+              <button onClick={() => navigate("/settings")} type="button">Settings</button>
+            </div>
+          )}
+            </div>
           </div>
         </div>
         <div className="chat-search-section">

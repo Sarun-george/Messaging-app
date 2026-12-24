@@ -1,13 +1,18 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 function Profile() {
   const [editText, setEditText] = useState(false);
   const [name, setName] = useState("Sarun");
   const [about, setAbout] = useState("Can't talk now, only Messaging App");
   const [phoneNumber, setPhoneNumber] = useState("+44987654321");
+  const navigate = useNavigate();
 
   return (
     <div className="profile-container">
+        <div className="home-button">
+            <button onClick={() => navigate("/home")}>Home</button>
+        </div>
       <div className="profile-header">
         <h2>Profile</h2>
       </div>

@@ -459,6 +459,18 @@
   background-color: #f8fafc;
 }
 
+.home-button {
+  width: 60px;
+  margin-left: 15px;
+}
+
+.home-button button {
+  height: 30px;
+  width: 70px;
+  border: 1px solid;
+  border-radius: 8px;
+}
+
 .profile-header {
   font-size: larger;
 }

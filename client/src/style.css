@@ -451,3 +451,59 @@
   gap: 10px;
   align-items: center;
 }
+
+.profile-container {
+  height: 100vh;
+  text-align: center;
+  margin-top: 70px;
+  background-color: #f8fafc;
+}
+
+.profile-header {
+  font-size: larger;
+}
+
+.profile-details {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 350px;
+  border: 1px solid #14b8a6;
+  border-radius: 15px;
+  margin-top: 30px;
+  height: 150px;
+  justify-content: center;
+  background-color: #ebeefc;
+  height: 180px;
+  justify-content: center;
+}
+
+.profile-details input {
+  padding: 8px;
+  border: 1px solid #109b8b;
+  border-radius: 10px;
+}
+
+.profile-details button {
+  margin-left: 10px;
+  height: 30px;
+  width: 60px;
+  border: 1px solid #777a7f;
+  border-radius: 8px;
+  background-color: aqua;
+  cursor: pointer;
+}
+
+.profile-content {
+  margin-top: 50px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.profile-avatar {
+  width: 98px;
+  height: 98px;
+  border-radius: 50%;
+  object-fit: cover;
+}

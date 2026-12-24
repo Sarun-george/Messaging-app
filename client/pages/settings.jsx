@@ -3,15 +3,11 @@ import Profile from "../components/profile";
 
 function Settings() {
 
-    const [ProfileOpen, SetProfileOpen] = useState("")
+    const [ProfileOpen, SetProfileOpen] = useState(false);
 
-    function profileSettings(){
-        return(
-            <>
-                <Profile/>
-            </>
-        )
-    }
+    // function profileSettings (){
+    //     SetProfileOpen()
+    // }
 
   return (
     <div className="settings-container">
@@ -22,7 +18,7 @@ function Settings() {
         <div className="settings-list">
           <button
             className="chat-list-item"
-            onClick={() => profileSettings}
+            onClick={() => SetProfileOpen((open) => !open)}
           >
             <img
               className="chat-avatar"
@@ -33,7 +29,11 @@ function Settings() {
           </button>
         </div>
       </div>
-      <div className="settings-content"></div>
+      <div className="settings-content">
+          {ProfileOpen && (
+             <Profile/>
+          )}
+      </div>
     </div>
   );
 }

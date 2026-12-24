@@ -1,9 +1,5 @@
 function ChatList({onPersonClick}) {
 
-//   function NewChatClick(name) {
-//     setSelectedName(name);
-//   }
-
   const people = [
     {
       id: 1,

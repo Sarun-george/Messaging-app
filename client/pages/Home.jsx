@@ -8,11 +8,6 @@ function Home() {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const navigate = useNavigate();
 
-  function NewChatClick(name) {
-    setSelectedName(name);
-  }
-
-
   return (
     <div className="message-home">
       <div className="home-sidebar">
@@ -49,7 +44,7 @@ function Home() {
           />
         </div>
         <div className="chat-list">
-          <ChatList/>
+          <ChatList onPersonClick={setSelectedName}/>
         </div>
       </div>
       <div className="home-message-section">

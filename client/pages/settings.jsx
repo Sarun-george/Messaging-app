@@ -1,7 +1,16 @@
+import { useState } from "react";
+import Profile from "../components/profile";
+
 function Settings() {
 
+    const [ProfileOpen, SetProfileOpen] = useState("")
+
     function profileSettings(){
-        
+        return(
+            <>
+                <Profile/>
+            </>
+        )
     }
 
   return (

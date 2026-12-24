@@ -95,7 +95,7 @@
   text-align: left;
 }
 
-.settings-dropdown-menu button:hover{
+.settings-dropdown-menu button:hover {
   background-color: #b2fef5;
 }
 
@@ -390,7 +390,7 @@
   text-align: left;
 }
 
-.chat-dropdown-menu button:hover{
+.chat-dropdown-menu button:hover {
   background-color: #b2fef5;
 }
 
@@ -418,4 +418,36 @@
 
 .chat-send button:hover {
   background-color: #4338ca;
+}
+
+.settings-container {
+  display: flex;
+  height: 100vh;
+}
+
+.settings-sidebar {
+  background-color: #dfe6fc;
+  color: #1e293b;
+  flex: 1;
+  min-width: 0;
+}
+
+.settings-content {
+  background-color: #f8fafc;
+  flex: 2;
+  min-width: 0;
+}
+
+.settings-header {
+  height: 60px;
+  align-content: center;
+  margin-left: 25px;
+}
+
+.settings-list {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
 }

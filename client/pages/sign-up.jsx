@@ -12,6 +12,7 @@ function Signup() {
           <h2>USER SIGN UP</h2>
           <input type="text" name="username" placeholder="Username" />
           <input type="text" name="email" placeholder="E-mail" />
+          <input type="number" name="mobile-number" placeholder="Mobile number" />
           <input type="password" name="password" placeholder="Password" />
           <input type="password" name="confirm-password" placeholder="Confirm Password" />
           <button className="signup-btn" type="submit">

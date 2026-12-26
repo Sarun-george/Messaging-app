@@ -1,11 +1,12 @@
 import express from "express";
+import session from "express-session";
 const session = require("express-session");
-const passport = require("passport");
 import cors from "cors";
 import "dotenv/config";
 import dotenv from "dotenv";
 import { pool } from "./db.js";
-const LocalStrategy = require('passport-local').Strategy;
+import passport from "passport";
+import { Strategy as LocalStrategy } from "passport-local";
 import argon2 from "argon2";
 
 dotenv.config();
@@ -45,6 +46,22 @@ app.post("/signup", async (req, res, next) => {
     return res.status(500).json({ message: "Could not create user" });
   }
 });
+
+app.use(
+  session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+    },
+  }),
+);
+
+app.use(passport.initialize());
+app.use(passport.session());
 
 passport.use(
   new LocalStrategy(async (username, password, done) => {

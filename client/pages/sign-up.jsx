@@ -22,7 +22,7 @@ function Signup() {
           username: username,
           email: email,
           mobile_number: mobileno,
-          password_hash: password,
+          password: password,
         }),
       });
 

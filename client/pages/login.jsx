@@ -1,7 +1,8 @@
-import { Link } from "react-router-dom";
+import { Link,useNavigate } from "react-router-dom";
 
 function Login() {
 
+   const navigate = useNavigate();
   async function loginSubmit (event){
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
@@ -24,6 +25,7 @@ function Login() {
       if (!response.ok) {
         throw new Error(result.message || "Could not match the details");
       }
+      navigate("/home");
     } catch (error) {
       console.error("Error information does'nt match:", error);
     }

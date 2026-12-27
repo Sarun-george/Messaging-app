@@ -11,7 +11,12 @@ import argon2 from "argon2";
 dotenv.config();
 const app = express();
 
-app.use(cors({ origin: process.env.CLIENT_ORIGIN }));
+app.use(
+  cors({
+    origin: process.env.CLIENT_ORIGIN,
+    credentials: true,
+  }),
+);
 app.use(express.json());
 
 app.get("/api/health", (_request, response) => {
@@ -79,8 +84,8 @@ passport.use(
         return done(null, false, { message: "Incorrect password" });
       }
       return done(null, user);
-    } catch (err) {
-      return done(err);
+    } catch (error) {
+      return done(error);
     }
   }),
 );
@@ -103,14 +108,32 @@ passport.deserializeUser(async (id, done) => {
   }
 });
 
-app.post("/login  ", passport.authenticate("local"), (req, res) => {
-  res.json({
-    message: "Login successful",
-    user: {
-      id: req.user.id,
-      username: req.user.username,
-    },
-  });
+app.post("/login", (req, res) => {
+  passport.authenticate("local", (error, user, info) => {
+    if (error) {
+      return res.status(500).json({ message: "Login failed" });
+    }
+
+    if (!user) {
+      return res.status(401).json({
+        message: info?.message || "Invalid username or password",
+      });
+    }
+
+    req.logIn(user, (loginError) => {
+      if (loginError) {
+        return res.status(500).json({ message: "Could not create session" });
+      }
+
+      return res.json({
+        message: "Login successful",
+        user: {
+          id: user.id,
+          username: user.username,
+        },
+      });
+    });
+  })(req, res);
 });
 
 const port = process.env.PORT || 5000;

@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
 
 function Signup() {
-  async function signSubmit(event) {
+
+  async function signUpSubmit(event) {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
     const username = formData.get("username");
@@ -29,10 +30,10 @@ function Signup() {
       const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(result.message || "Could not save score");
+        throw new Error(result.message || "Could not save user info");
       }
     } catch (error) {
-      console.error("Error submitting leaderboard:", error);
+      console.error("Error submitting user information:", error);
     }
   }
 
@@ -42,7 +43,7 @@ function Signup() {
         <h1>Create your account</h1>
       </div>
       <div className="signup-form">
-        <form onSubmit={signSubmit}>
+        <form onSubmit={signUpSubmit}>
           <h2>USER SIGN UP</h2>
           <input type="text" name="username" placeholder="Username" />
           <input type="text" name="email" placeholder="E-mail" />

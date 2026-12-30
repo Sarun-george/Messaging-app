@@ -98,6 +98,23 @@ function requireAuth(req, res, next) {
   return res.status(401).json({ message: "Please log in" });
 }
 
+app.get("/api/users", requireAuth, async (req, res) => {
+  try {
+    const { rows } = await pool.query(
+      `SELECT id, username
+       FROM user_registration
+       WHERE id <> $1
+       ORDER BY username`,
+      [req.user.id],
+    );
+
+    res.json({ users: rows });
+  } catch (error) {
+    console.error("Could not load users:", error);
+    res.status(500).json({ message: "Could not load users" });
+  }
+});
+
 app.get("/api/me", requireAuth, (req, res) => {
   res.json({ user: req.user });
 });

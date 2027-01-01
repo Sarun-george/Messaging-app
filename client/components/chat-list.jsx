@@ -1,52 +1,38 @@
-function ChatList({onPersonClick}) {
+import { useEffect, useState } from "react";
 
-  const people = [
-    {
-      id: 1,
-      name: "Alan",
-      image: "../src/assests/profile-avatar/18982.jpg",
-    },
-    {
-      id: 2,
-      name: "George",
-      image: "../src/assests/profile-avatar/20737.jpg",
-    },
-    {
-      id: 3,
-      name: "John",
-      image: "../src/assests/profile-avatar/24300.jpg",
-    },
-    {
-      id: 4,
-      name: "Jeismar",
-      image: "../src/assests/profile-avatar/98205.gif",
-    },
-    {
-      id: 5,
-      name: "Gary",
-      image: "../src/assests/profile-avatar/42266.jpg",
-    },
-    {
-      id: 6,
-      name: "Geovane",
-      image: "../src/assests/profile-avatar/910.jpg",
-    },
-  ];
+function ChatList({ onPersonClick }) {
+  const [people, setPeople] = useState([]);
 
-  return (
-    <>
-      {people.map((person) => (
-        <button
-          key={person.id}
-          className="chat-list-item"
-          onClick={() => onPersonClick(person.name)}
-        >
-          <img className="chat-avatar" src={person.image} alt="" />
-          <span>{person.name}</span>
-        </button>
-      ))}
-    </>
-  );
+  useEffect(() => {
+    async function loadPeople() {                                                                                        
+      try {
+        const response = await fetch("http://localhost:5000/api/users", {
+          credentials: "include",
+        });
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(result.message || "Could not load users");
+        }
+
+        setPeople(result.users);
+      } catch (error) {
+        console.error("Could not load users:", error);
+      }
+    }
+
+    loadPeople();
+  }, []);
+
+  return people.map((person) => (
+    <button
+      key={person.id}
+      className="chat-list-item"
+      onClick={() => onPersonClick(person)}
+    >
+      <span>{person.username}</span>
+    </button>
+  ));
 }
 
 export default ChatList;

@@ -4,8 +4,8 @@ import ChatList from "../components/chat-list";
 import { useNavigate } from "react-router-dom";
 
 function Home() {
-  const [selectedName, setSelectedName] = useState(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [selectedPerson, setSelectedPerson] = useState(null);
   const navigate = useNavigate();
 
   return (
@@ -44,11 +44,11 @@ function Home() {
           />
         </div>
         <div className="chat-list">
-          <ChatList onPersonClick={setSelectedName}/>
+          <ChatList onPersonClick={setSelectedPerson}/>
         </div>
       </div>
       <div className="home-message-section">
-        {selectedName === null ? (
+        {selectedPerson === null ? (
           <div className="message-content">
             <h1>Download Messaging App for Windows</h1>
             <p>
@@ -57,7 +57,7 @@ function Home() {
             </p>
           </div>
         ) : (
-          <ChatSession name={selectedName} />
+          <ChatSession name={selectedPerson.username} />
         )}
       </div>
     </div>

@@ -57,7 +57,9 @@ function Home() {
             </p>
           </div>
         ) : (
-          <ChatSession name={selectedPerson.username} />
+          <ChatSession name={selectedPerson.username}
+            recipientId={selectedPerson.id}
+           />
         )}
       </div>
     </div>

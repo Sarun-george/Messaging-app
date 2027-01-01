@@ -1,7 +1,33 @@
 import { useState } from "react";
 
-function ChatSession({ name }) {
+function ChatSession({ name, recipientId }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [messageText, setMessageText] = useState("");
+
+  async function sendMessage(event) {
+    event.preventDefault();
+
+    const content = messageText.trim();
+    if (!content) return;
+
+    try {
+      const response = await fetch("http://localhost:5000/api/messages", {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ recipientId, content }),
+      });
+
+      const result = await response.json();
+      if (!response.ok) {
+        throw new Error(result.message || "Could not send message");
+      }
+
+      setMessageText("");
+    } catch (error) {
+      console.error("Could not send message:", error);
+    }
+  }
 
   return (
     <div className="chat-session">
@@ -10,7 +36,7 @@ function ChatSession({ name }) {
         <h1>{name}</h1>
       </div>
       <div className="message-body"></div>
-      <div className="chat-text">
+      <form className="chat-text" onSubmit={sendMessage}>
         <div className="chat-file-upload">
           <button
             type="button"
@@ -35,6 +61,8 @@ function ChatSession({ name }) {
             placeholder="Type a message..."
             aria-label="Message"
             rows={1}
+            value={messageText}
+            onChange={(event) => setMessageText(event.target.value)}
           />
         </div>
         <div className="chat-send">
@@ -42,7 +70,7 @@ function ChatSession({ name }) {
             ➤
           </button>
         </div>
-      </div>
+      </form>
     </div>
   );
 }

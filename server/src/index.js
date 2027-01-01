@@ -119,6 +119,28 @@ app.get("/api/me", requireAuth, (req, res) => {
   res.json({ user: req.user });
 });
 
+app.post("/api/messages", requireAuth, async (req, res) => {
+  const { recipientId, content } = req.body;
+
+  if (!Number.isInteger(recipientId) || typeof content !== "string" || !content.trim()) {
+    return res.status(400).json({ message: "A recipient and message are required" });
+  }
+
+  try {
+    const { rows } = await pool.query(
+      `INSERT INTO messages (sender_id, recipient_id, content)
+       VALUES ($1, $2, $3)
+       RETURNING id, sender_id, recipient_id, content, created_at`,
+      [req.user.id, recipientId, content.trim()],
+    );
+
+    return res.status(201).json({ message: rows[0] });
+  } catch (error) {
+    console.error("Could not send message:", error);
+    return res.status(500).json({ message: "Could not send message" });
+  }
+});
+
 passport.serializeUser((user, done) => {
   done(null, user.id);
 });

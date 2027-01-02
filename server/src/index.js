@@ -141,6 +141,34 @@ app.post("/api/messages", requireAuth, async (req, res) => {
   }
 });
 
+app.get("/api/messages/:otherUserId", requireAuth, async (req, res) => {
+  const otherUserId = Number(req.params.otherUserId);
+
+  if (!Number.isInteger(otherUserId)) {
+    return res.status(400).json({ message: "Invalid user ID" });
+  }
+
+  try {
+    const { rows } = await pool.query(
+      `SELECT id, sender_id, recipient_id, content, created_at
+       FROM messages
+       WHERE (sender_id = $1 AND recipient_id = $2)
+          OR (sender_id = $2 AND recipient_id = $1)
+       ORDER BY created_at ASC, id ASC`,
+      [req.user.id, otherUserId],
+    );
+
+    return res.json({
+      currentUserId: req.user.id,
+      messages: rows,
+    });
+  } catch (error) {
+    console.error("Could not load messages:", error);
+    return res.status(500).json({ message: "Could not load messages" });
+  }
+});
+
+
 passport.serializeUser((user, done) => {
   done(null, user.id);
 });

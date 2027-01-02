@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 function ChatSession({ name, recipientId }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [messageText, setMessageText] = useState("");
+  const [messages, setMessages] = useState([]);
 
   async function sendMessage(event) {
     event.preventDefault();
@@ -22,12 +23,36 @@ function ChatSession({ name, recipientId }) {
       if (!response.ok) {
         throw new Error(result.message || "Could not send message");
       }
-
+      setMessages((current) => [...current, result.message]);
       setMessageText("");
     } catch (error) {
       console.error("Could not send message:", error);
     }
   }
+
+  useEffect(() => {
+    async function fetchMessages() {
+      try {
+        const response = await fetch(
+          `http://localhost:5000/api/messages/${recipientId}`,
+          {
+            method: "GET",
+            credentials: "include",
+          },
+        );
+
+        const result = await response.json();
+        if (!response.ok) {
+          throw new Error(result.message || "Could not fetch messages");
+        }
+
+        setMessages(result.messages);
+      } catch (error) {
+        console.error("Could not fetch messages:", error);
+      }
+    }
+    fetchMessages();
+  }, [recipientId]);
 
   return (
     <div className="chat-session">
@@ -35,7 +60,13 @@ function ChatSession({ name, recipientId }) {
         <img className="chat-session-avatar" src="" alt="" />
         <h1>{name}</h1>
       </div>
-      <div className="message-body"></div>
+      <div className="message-body">
+        {messages.map((message) => (
+          <div key={message.id} className="message">
+            <p>{message.content}</p>
+          </div>
+        ))}
+      </div>
       <form className="chat-text" onSubmit={sendMessage}>
         <div className="chat-file-upload">
           <button
@@ -50,7 +81,7 @@ function ChatSession({ name, recipientId }) {
             <div className="chat-dropdown-menu">
               <button type="button">Photo</button>
               <button type="button">Location</button>
-              <button type="button">Contact</button>              
+              <button type="button">Contact</button>
               <button type="button">Document</button>
             </div>
           )}

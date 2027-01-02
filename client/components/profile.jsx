@@ -20,7 +20,7 @@ function Profile() {
         <div className="profile-avatar-container">
           <img
             className="profile-avatar"
-            src="../src/assests/profile-avatar/alex-suprun-ZHvM3XIOHoE-unsplash.jpg"
+            src="../src/assets/profile-avatar/alex-suprun-ZHvM3XIOHoE-unsplash.jpg"
             alt=""
           />
         </div>

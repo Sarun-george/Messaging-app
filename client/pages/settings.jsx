@@ -22,7 +22,7 @@ function Settings() {
           >
             <img
               className="chat-avatar"
-              src="../src/assests/logos/user.png"
+              src="../src/assets/logos/user.png"
               alt=""
             />
             <span>Profile</span>

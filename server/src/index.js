@@ -1,7 +1,6 @@
 import express from "express";
 import session from "express-session";
 import cors from "cors";
-import "dotenv/config";
 import dotenv from "dotenv";
 import { pool } from "./db.js";
 import passport from "passport";
@@ -90,6 +89,24 @@ passport.use(
   }),
 );
 
+passport.serializeUser((user, done) => {
+  done(null, user.id);
+});
+
+passport.deserializeUser(async (id, done) => {
+  try {
+    const { rows } = await pool.query(
+      "SELECT id, username, email, mobile_number, about, avatar_url FROM user_registration WHERE id = $1",
+      [id],
+    );
+    const user = rows[0];
+
+    done(null, user ?? false);
+  } catch (error) {
+    done(error);
+  }
+});
+
 function requireAuth(req, res, next) {
   if (req.isAuthenticated()) {
     return next();
@@ -97,6 +114,8 @@ function requireAuth(req, res, next) {
 
   return res.status(401).json({ message: "Please log in" });
 }
+
+
 
 app.get("/api/users", requireAuth, async (req, res) => {
   try {
@@ -168,24 +187,31 @@ app.get("/api/messages/:otherUserId", requireAuth, async (req, res) => {
   }
 });
 
+app.put("/api/profile", requireAuth, async (req, res) => {
+  const { username, mobile_number, about } = req.body;
 
-passport.serializeUser((user, done) => {
-  done(null, user.id);
-});
-
-passport.deserializeUser(async (id, done) => {
   try {
     const { rows } = await pool.query(
-      "SELECT id, username, email, mobile_number FROM user_registration WHERE id = $1",
-      [id],
+      `UPDATE user_registration
+       SET username = $1, mobile_number = $2, about = $3
+       WHERE id = $4
+       RETURNING id, username, email, mobile_number, about, avatar_url`,
+      [username, mobile_number, about, req.user.id],
     );
-    const user = rows[0];
 
-    done(null, user ?? false);
+    if (!rows[0]) {
+      return res.status(404).json({ message: "Profile not found" });
+    }
+
+    return res.json({ user: rows[0] });
   } catch (error) {
-    done(error);
+    console.error("Could not update profile:", error);
+    return res.status(500).json({ message: "Could not update profile" });
   }
 });
+
+
+
 
 app.post("/login", (req, res) => {
   passport.authenticate("local", (error, user, info) => {
